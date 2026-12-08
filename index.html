@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TG Game Hub</title>
+    <title>TG Game Hub v3.0</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
-            --bg: var(--tg-theme-bg-color, #121212);
-            --secondary-bg: var(--tg-theme-secondary-bg-color, #1e1e24);
+            --bg: var(--tg-theme-bg-color, #0f1115);
+            --secondary-bg: var(--tg-theme-secondary-bg-color, #1a1d24);
             --text: var(--tg-theme-text-color, #ffffff);
-            --hint: var(--tg-theme-hint-color, #8e8e93);
+            --hint: var(--tg-theme-hint-color, #8e95a5);
             --accent: var(--tg-theme-button-color, #3b82f6);
             --accent-text: var(--tg-theme-button-text-color, #ffffff);
         }
@@ -37,7 +37,7 @@
             display: none;
             flex-direction: column;
             height: 100%;
-            padding: 16px;
+            padding: 14px;
             overflow-y: auto;
         }
 
@@ -45,17 +45,32 @@
             display: flex;
         }
 
+        .section-title {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--hint);
+            margin: 10px 0 6px 2px;
+        }
+
         /* Header */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
         }
 
         .user-badge {
             font-size: 16px;
             font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
         }
 
         .coins-badge {
@@ -65,23 +80,36 @@
             font-weight: 700;
             font-size: 14px;
             color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.25);
+        }
+
+        .garage-btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
         }
 
         /* Game Cards */
         .game-grid {
             display: grid;
-            gap: 12px;
+            gap: 9px;
+            padding-bottom: 16px;
         }
 
         .game-card {
             background: var(--secondary-bg);
-            border-radius: 16px;
-            padding: 16px;
+            border-radius: 15px;
+            padding: 12px 15px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             cursor: pointer;
-            transition: transform 0.15s;
+            transition: transform 0.12s;
             border: 1px solid rgba(255,255,255,0.06);
         }
 
@@ -90,20 +118,20 @@
         }
 
         .game-info h3 {
-            margin: 0 0 4px 0;
-            font-size: 18px;
+            margin: 0 0 2px 0;
+            font-size: 15px;
         }
 
         .game-info p {
             margin: 0;
-            font-size: 13px;
+            font-size: 12px;
             color: var(--hint);
         }
 
         .game-record {
-            font-size: 12px;
+            font-size: 11px;
             color: #34d399;
-            margin-top: 6px;
+            margin-top: 4px;
             font-weight: 600;
         }
 
@@ -111,10 +139,11 @@
             background: var(--accent);
             color: var(--accent-text);
             border: none;
-            border-radius: 12px;
-            padding: 10px 16px;
+            border-radius: 11px;
+            padding: 8px 14px;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
+            cursor: pointer;
         }
 
         /* Top bar inside games */
@@ -122,40 +151,68 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
+            gap: 6px;
         }
 
         .back-btn {
             background: var(--secondary-bg);
             color: var(--text);
-            border: none;
-            padding: 8px 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 7px 12px;
             border-radius: 10px;
             font-weight: 600;
+            font-size: 12px;
             cursor: pointer;
         }
 
         .score-display {
-            font-size: 18px;
+            font-size: 14px;
             font-weight: 800;
+            text-align: center;
         }
 
-        /* RACING CANVAS */
-        #raceCanvas {
-            background: #18181b;
+        /* GARAGE */
+        .skin-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .skin-card {
+            background: var(--secondary-bg);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .skin-card.equipped { border-color: #34d399; }
+
+        .skin-preview {
+            width: 36px;
+            height: 56px;
+            margin: 0 auto 8px auto;
+            border-radius: 8px;
+        }
+
+        /* CANVAS GAMES */
+        canvas {
+            background: #14161c;
             border-radius: 16px;
             width: 100%;
-            max-width: 400px;
+            max-width: 380px;
             margin: 0 auto;
             display: block;
             touch-action: none;
+            border: 1px solid rgba(255,255,255,0.08);
         }
 
-        .race-controls {
+        .dpad-controls {
             display: flex;
             gap: 10px;
-            margin-top: 12px;
-            max-width: 400px;
+            margin-top: 10px;
+            max-width: 380px;
             width: 100%;
             margin-left: auto;
             margin-right: auto;
@@ -167,17 +224,16 @@
             color: var(--text);
             border: 1px solid rgba(255,255,255,0.1);
             border-radius: 14px;
-            padding: 18px;
-            font-size: 22px;
+            padding: 14px;
+            font-size: 20px;
             font-weight: bold;
             text-align: center;
+            cursor: pointer;
         }
 
-        .ctrl-btn:active {
-            background: var(--accent);
-        }
+        .ctrl-btn:active { background: var(--accent); }
 
-        /* 2048 BOARD */
+        /* 2048 */
         .board-2048 {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -186,7 +242,7 @@
             padding: 8px;
             border-radius: 14px;
             width: 100%;
-            max-width: 360px;
+            max-width: 350px;
             aspect-ratio: 1;
             margin: auto;
             touch-action: none;
@@ -198,25 +254,23 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
-            transition: background 0.15s;
         }
 
-        /* CLICKER ARENA */
+        /* CLICKER */
         .clicker-arena {
             position: relative;
             flex: 1;
             background: var(--secondary-bg);
             border-radius: 16px;
             overflow: hidden;
-            margin-top: 10px;
         }
 
         .target-orb {
             position: absolute;
-            width: 64px;
-            height: 64px;
+            width: 62px;
+            height: 62px;
             border-radius: 50%;
             background: radial-gradient(circle at 30% 30%, #60a5fa, #2563eb);
             box-shadow: 0 0 20px rgba(59, 130, 246, 0.7);
@@ -224,11 +278,151 @@
             cursor: pointer;
         }
 
-        /* Modal Overlay */
+        /* BATTLESHIP */
+        .bs-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin: auto 0;
+        }
+
+        .bs-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--hint);
+            text-transform: uppercase;
+        }
+
+        .bs-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 3px;
+            background: #1e293b;
+            padding: 5px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 265px;
+            aspect-ratio: 1;
+        }
+
+        .bs-grid.mini { max-width: 185px; }
+
+        .bs-cell {
+            background: #0f172a;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .bs-cell.ship { background: #3b82f6; }
+        .bs-cell.hit { background: #ef4444; color: white; }
+        .bs-cell.miss { background: #334155; color: #94a3b8; }
+
+        /* CHESS */
+        .chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            width: 100%;
+            max-width: 356px;
+            aspect-ratio: 1;
+            margin: auto;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #334155;
+        }
+
+        .chess-sq {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .chess-sq.light { background: #cbd5e1; }
+        .chess-sq.dark { background: #475569; }
+        .chess-sq.selected { background: #facc15 !important; }
+        .chess-sq.valid::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: rgba(16, 185, 129, 0.85);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .piece-white { color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.9), 0 0 2px #000; }
+        .piece-black { color: #09090b; text-shadow: 0 1px 1px rgba(255,255,255,0.4); }
+
+        /* 2P DUEL REFLEX */
+        .duel-arena {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .duel-zone {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+        .duel-p2 {
+            background: #1e1b4b;
+            transform: rotate(180deg);
+            border-bottom: 3px dashed rgba(255,255,255,0.2);
+        }
+
+        .duel-p1 {
+            background: #0f172a;
+        }
+
+        .duel-zone.ready {
+            background: #059669 !important;
+        }
+
+        /* TIC TAC TOE */
+        .ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 310px;
+            aspect-ratio: 1;
+            margin: auto;
+        }
+
+        .ttt-cell {
+            background: var(--secondary-bg);
+            border-radius: 16px;
+            font-size: 42px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* Modal */
         .modal {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.84);
             display: none;
             align-items: center;
             justify-content: center;
@@ -236,17 +430,16 @@
             padding: 20px;
         }
 
-        .modal.active {
-            display: flex;
-        }
+        .modal.active { display: flex; }
 
         .modal-box {
             background: var(--secondary-bg);
-            padding: 24px;
+            padding: 22px;
             border-radius: 20px;
             text-align: center;
             width: 100%;
             max-width: 320px;
+            border: 1px solid rgba(255,255,255,0.1);
         }
     </style>
 </head>
@@ -256,9 +449,40 @@
     <div id="menuScreen" class="screen active">
         <div class="header">
             <div class="user-badge" id="userName">Привіт, Гравець!</div>
-            <div class="coins-badge">🪙 <span id="totalCoins">0</span></div>
+            <div class="header-actions">
+                <button class="garage-btn" onclick="openGarage()">🏎️ Гараж</button>
+                <div class="coins-badge">🪙 <span id="totalCoins">0</span></div>
+            </div>
         </div>
 
+        <div class="section-title">👥 На двох (один екран)</div>
+        <div class="game-grid">
+            <div class="game-card" onclick="openGame('hockey')">
+                <div class="game-info">
+                    <h3>🏒 Неоновий Аерохокей</h3>
+                    <p>Гра до 5 голів — двоє одночасно</p>
+                </div>
+                <button class="play-btn">Грати</button>
+            </div>
+
+            <div class="game-card" onclick="openGame('duel')">
+                <div class="game-info">
+                    <h3>⚡ Дуель на реакцію</h3>
+                    <p>Хто швидше натисне після зеленого сигналу</p>
+                </div>
+                <button class="play-btn">Грати</button>
+            </div>
+
+            <div class="game-card" onclick="openGame('ttt')">
+                <div class="game-info">
+                    <h3>❌⭕ Хрестики-нулики</h3>
+                    <p>Швидка дуель на одному екрані</p>
+                </div>
+                <button class="play-btn">Грати</button>
+            </div>
+        </div>
+
+        <div class="section-title">🎮 Одиночні ігри та режими</div>
         <div class="game-grid">
             <div class="game-card" onclick="openGame('race')">
                 <div class="game-info">
@@ -269,10 +493,37 @@
                 <button class="play-btn">Грати</button>
             </div>
 
+            <div class="game-card" onclick="openGame('battleship')">
+                <div class="game-info">
+                    <h3>🚢 Морський бій (1P / 2P)</h3>
+                    <p>Проти бота або на двох по черзі</p>
+                    <div class="game-record">Перемог проти бота: <span id="winsBattleship">0</span></div>
+                </div>
+                <button class="play-btn">Грати</button>
+            </div>
+
+            <div class="game-card" onclick="openGame('chess')">
+                <div class="game-info">
+                    <h3>♟️ Шахи (1P / 2P)</h3>
+                    <p>Проти ШІ або на двох на одному екрані</p>
+                    <div class="game-record">Перемог проти ШІ: <span id="winsChess">0</span></div>
+                </div>
+                <button class="play-btn">Грати</button>
+            </div>
+
+            <div class="game-card" onclick="openGame('snake')">
+                <div class="game-info">
+                    <h3>🐍 Neon Snake</h3>
+                    <p>Збирай сфери без зіткнень</p>
+                    <div class="game-record">Рекорд: <span id="bestSnake">0</span></div>
+                </div>
+                <button class="play-btn">Грати</button>
+            </div>
+
             <div class="game-card" onclick="openGame('2048')">
                 <div class="game-info">
                     <h3>🔢 2048</h3>
-                    <p>З'єднуй плитки до 2048</p>
+                    <p>З'єднуй числа свайпами</p>
                     <div class="game-record">Рекорд: <span id="best2048">0</span></div>
                 </div>
                 <button class="play-btn">Грати</button>
@@ -281,7 +532,7 @@
             <div class="game-card" onclick="openGame('clicker')">
                 <div class="game-info">
                     <h3>⚡ Cyber Reflex</h3>
-                    <p>Встигни влучити за 15 секунд</p>
+                    <p>Влучай у мішень за 15 секунд</p>
                     <div class="game-record">Рекорд: <span id="bestClicker">0</span></div>
                 </div>
                 <button class="play-btn">Грати</button>
@@ -289,20 +540,113 @@
         </div>
     </div>
 
-    <!-- ГРА 1: ГОНКИ -->
+    <!-- ГАРАЖ -->
+    <div id="garageScreen" class="screen">
+        <div class="game-topbar">
+            <button class="back-btn" onclick="goMenu()">← Меню</button>
+            <div class="coins-badge">🪙 <span id="garageCoins">0</span></div>
+        </div>
+        <h3 style="margin: 0 0 12px 0;">Вибір боліда для гонок</h3>
+        <div class="skin-grid" id="skinGrid"></div>
+    </div>
+
+    <!-- АЕРОХОКЕЙ (2 ГРАВЦІ) -->
+    <div id="hockeyScreen" class="screen">
+        <div class="game-topbar">
+            <button class="back-btn" onclick="goMenu()">← Меню</button>
+            <div class="score-display">Гравець 2: <span id="hkP2">0</span> | Гравець 1: <span id="hkP1">0</span></div>
+            <button class="back-btn" onclick="startHockey()">🔄</button>
+        </div>
+        <canvas id="hockeyCanvas" width="320" height="440"></canvas>
+    </div>
+
+    <!-- ДУЕЛЬ НА РЕАКЦІЮ (2 ГРАВЦІ) -->
+    <div id="duelScreen" class="screen">
+        <div class="game-topbar">
+            <button class="back-btn" onclick="goMenu()">← Меню</button>
+            <div class="score-display" id="duelScore">Гравець 2: 0 — 0 :Гравець 1</div>
+            <button class="back-btn" onclick="startDuel()">🔄</button>
+        </div>
+        <div class="duel-arena">
+            <div class="duel-zone duel-p2" id="duelP2Zone" ontouchstart="tapDuel(2, event)" onmousedown="tapDuel(2, event)">
+                <div style="font-size:20px;">ГРАВЕЦЬ 2</div>
+                <div id="duelP2Msg" style="font-size:13px; opacity:0.8; margin-top:4px;">Чекай зелений сигнал...</div>
+            </div>
+            <div class="duel-zone duel-p1" id="duelP1Zone" ontouchstart="tapDuel(1, event)" onmousedown="tapDuel(1, event)">
+                <div style="font-size:20px;">ГРАВЕЦЬ 1</div>
+                <div id="duelP1Msg" style="font-size:13px; opacity:0.8; margin-top:4px;">Чекай зелений сигнал...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ХРЕСТИКИ-НУЛИКИ (2 ГРАВЦІ) -->
+    <div id="tttScreen" class="screen">
+        <div class="game-topbar">
+            <button class="back-btn" onclick="goMenu()">← Меню</button>
+            <div class="score-display" id="tttStatus">Хід: ❌</div>
+            <button class="back-btn" onclick="startTtt()">🔄</button>
+        </div>
+        <div class="ttt-board" id="tttBoard"></div>
+    </div>
+
+    <!-- 1. ГОНКИ -->
     <div id="raceScreen" class="screen">
         <div class="game-topbar">
             <button class="back-btn" onclick="goMenu()">← Меню</button>
             <div class="score-display"><span id="raceScore">0</span> м</div>
         </div>
-        <canvas id="raceCanvas" width="320" height="460"></canvas>
-        <div class="race-controls">
+        <canvas id="raceCanvas" width="320" height="440"></canvas>
+        <div class="dpad-controls">
             <div class="ctrl-btn" ontouchstart="moveCar(-1)" onclick="moveCar(-1)">◀</div>
             <div class="ctrl-btn" ontouchstart="moveCar(1)" onclick="moveCar(1)">▶</div>
         </div>
     </div>
 
-    <!-- ГРА 2: 2048 -->
+    <!-- 2. МОРСЬКИЙ БІЙ -->
+    <div id="battleshipScreen" class="screen">
+        <div class="game-topbar">
+            <button class="back-btn" onclick="goMenu()">← Меню</button>
+            <button class="back-btn" id="bsModeBtn" onclick="toggleBsMode()">Режим: Бот</button>
+            <button class="back-btn" onclick="startBattleship()">🔄</button>
+        </div>
+        <div class="score-display" id="bsStatus" style="margin-bottom:6px;">Твій постріл! 🎯</div>
+        <div class="bs-container">
+            <div class="bs-label" id="bsTopLabel">Поле противника</div>
+            <div class="bs-grid" id="enemyBoard"></div>
+            <div class="bs-label" id="bsBotLabel" style="margin-top:4px;">Твоє поле</div>
+            <div class="bs-grid mini" id="playerBoard"></div>
+        </div>
+    </div>
+
+    <!-- 3. ШАХИ -->
+    <div id="chessScreen" class="screen">
+        <div class="game-topbar">
+            <button class="back-btn" onclick="goMenu()">← Меню</button>
+            <button class="back-btn" id="chessModeBtn" onclick="toggleChessMode()">Режим: ШІ</button>
+            <button class="back-btn" onclick="startChess()">🔄</button>
+        </div>
+        <div class="score-display" id="chessStatus" style="margin-bottom:6px;">Хід білих ♔</div>
+        <div class="chess-board" id="chessBoard"></div>
+    </div>
+
+    <!-- 4. ЗМІЙКА -->
+    <div id="snakeScreen" class="screen">
+        <div class="game-topbar">
+            <button class="back-btn" onclick="goMenu()">← Меню</button>
+            <div class="score-display">Рахунок: <span id="snakeScore">0</span></div>
+        </div>
+        <canvas id="snakeCanvas" width="320" height="320"></canvas>
+        <div class="dpad-controls" style="flex-direction: column; align-items: center; gap: 6px;">
+            <div class="ctrl-btn" style="width: 90px; padding: 12px;" ontouchstart="setSnakeDir(0,-1)" onclick="setSnakeDir(0,-1)">▲</div>
+            <div style="display:flex; gap:10px; width: 280px;">
+                <div class="ctrl-btn" style="padding: 12px;" ontouchstart="setSnakeDir(-1,0)" onclick="setSnakeDir(-1,0)">◀</div>
+                <div class="ctrl-btn" style="padding: 12px;" ontouchstart="setSnakeDir(0,1)" onclick="setSnakeDir(0,1)">▼</div>
+                <div class="ctrl-btn" style="padding: 12px;" ontouchstart="setSnakeDir(1,0)" onclick="setSnakeDir(1,0)">▶</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 2048 -->
     <div id="2048Screen" class="screen">
         <div class="game-topbar">
             <button class="back-btn" onclick="goMenu()">← Меню</button>
@@ -311,7 +655,7 @@
         <div class="board-2048" id="board2048"></div>
     </div>
 
-    <!-- ГРА 3: РЕАКЦІЯ -->
+    <!-- 6. КЛІКЕР -->
     <div id="clickerScreen" class="screen">
         <div class="game-topbar">
             <button class="back-btn" onclick="goMenu()">← Меню</button>
@@ -322,39 +666,45 @@
         </div>
     </div>
 
-    <!-- МОДАЛКА ЗАВЕРШЕННЯ ГРИ -->
+    <!-- МОДАЛЬНЕ ВІКНО -->
     <div class="modal" id="gameOverModal">
         <div class="modal-box">
             <h2 id="modalTitle" style="margin-top:0;">Фініш!</h2>
-            <p id="modalDesc" style="color: var(--hint); font-size: 16px;"></p>
-            <button class="play-btn" style="width:100%; padding:14px; margin-top:10px;" onclick="closeModalAndRestart()">Ще раз</button>
-            <button class="back-btn" style="width:100%; padding:12px; margin-top:8px;" onclick="closeModalToMenu()">В меню</button>
+            <p id="modalDesc" style="color: var(--hint); font-size: 15px;"></p>
+            <button class="play-btn" style="width:100%; padding:13px; margin-top:10px;" onclick="closeModalAndRestart()">Ще раз</button>
+            <button class="back-btn" style="width:100%; padding:11px; margin-top:8px;" onclick="closeModalToMenu()">В меню</button>
         </div>
     </div>
 
 <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-    tg.ready();
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+        tg.expand();
+        tg.ready();
+    }
 
-    // Збереження даних
-    let stats = JSON.parse(localStorage.getItem('tg_hub_stats')) || {
-        coins: 0,
-        bestRace: 0,
-        best2048: 0,
-        bestClicker: 0
+    const CAR_SKINS = [
+        { id: 'cyan', name: 'Cyber Blue', color: '#0ea5e9', wing: '#38bdf8', price: 0 },
+        { id: 'red', name: 'Scuderia Red', color: '#ef4444', wing: '#fca5a5', price: 30 },
+        { id: 'emerald', name: 'Aston Green', color: '#10b981', wing: '#6ee7b7', price: 60 },
+        { id: 'gold', name: 'Golden Champion', color: '#f59e0b', wing: '#fde047', price: 120 }
+    ];
+
+    let stats = JSON.parse(localStorage.getItem('tg_hub_stats_v3')) || {
+        coins: 0, bestRace: 0, best2048: 0, bestClicker: 0, bestSnake: 0,
+        winsBattleship: 0, winsChess: 0, unlockedSkins: ['cyan'], equippedSkin: 'cyan'
     };
 
     function saveStats() {
-        localStorage.setItem('tg_hub_stats', JSON.stringify(stats));
-        if (tg.CloudStorage) {
-            tg.CloudStorage.setItem('tg_hub_stats', JSON.stringify(stats));
+        localStorage.setItem('tg_hub_stats_v3', JSON.stringify(stats));
+        if (tg && tg.CloudStorage) {
+            tg.CloudStorage.setItem('tg_hub_stats_v3', JSON.stringify(stats));
         }
         updateMenuUI();
     }
 
     function haptic(type = 'light') {
-        if (tg.HapticFeedback) {
+        if (tg && tg.HapticFeedback) {
             if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
             else if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
             else tg.HapticFeedback.impactOccurred(type);
@@ -362,7 +712,7 @@
     }
 
     function updateMenuUI() {
-        const user = tg.initDataUnsafe?.user;
+        const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
         if (user && user.first_name) {
             document.getElementById('userName').innerText = `Привіт, ${user.first_name}!`;
         }
@@ -370,17 +720,16 @@
         document.getElementById('bestRace').innerText = stats.bestRace;
         document.getElementById('best2048').innerText = stats.best2048;
         document.getElementById('bestClicker').innerText = stats.bestClicker;
+        document.getElementById('bestSnake').innerText = stats.bestSnake;
+        document.getElementById('winsBattleship').innerText = stats.winsBattleship;
+        document.getElementById('winsChess').innerText = stats.winsChess;
     }
 
-    // Завантаження з Telegram CloudStorage при старті
-    if (tg.CloudStorage) {
-        tg.CloudStorage.getItem('tg_hub_stats', (err, val) => {
+    if (tg && tg.CloudStorage) {
+        tg.CloudStorage.getItem('tg_hub_stats_v3', (err, val) => {
             if (!err && val) {
-                const cloudStats = JSON.parse(val);
-                stats.coins = Math.max(stats.coins, cloudStats.coins || 0);
-                stats.bestRace = Math.max(stats.bestRace, cloudStats.bestRace || 0);
-                stats.best2048 = Math.max(stats.best2048, cloudStats.best2048 || 0);
-                stats.bestClicker = Math.max(stats.bestClicker, cloudStats.bestClicker || 0);
+                const c = JSON.parse(val);
+                stats = { ...stats, ...c, coins: Math.max(stats.coins, c.coins || 0) };
                 updateMenuUI();
             }
         });
@@ -398,6 +747,12 @@
         if (game === 'race') startRace();
         if (game === '2048') start2048();
         if (game === 'clicker') startClicker();
+        if (game === 'snake') startSnake();
+        if (game === 'battleship') startBattleship();
+        if (game === 'chess') startChess();
+        if (game === 'hockey') startHockey();
+        if (game === 'duel') startDuel();
+        if (game === 'ttt') startTtt();
     }
 
     function goMenu() {
@@ -410,7 +765,10 @@
 
     function stopAllGames() {
         cancelAnimationFrame(raceAnim);
+        cancelAnimationFrame(hockeyAnim);
         clearInterval(clickerTimer);
+        clearInterval(snakeTimer);
+        clearTimeout(duelTimeout);
     }
 
     function showGameOver(title, desc) {
@@ -430,56 +788,303 @@
         goMenu();
     }
 
-    /* ==================== 1. ГОНКИ (NEON GRAND PRIX) ==================== */
+    /* ==================== ГАРАЖ ==================== */
+    function openGarage() {
+        haptic('light');
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('garageScreen').classList.add('active');
+        renderGarage();
+    }
+
+    function renderGarage() {
+        document.getElementById('garageCoins').innerText = stats.coins;
+        const grid = document.getElementById('skinGrid');
+        grid.innerHTML = '';
+        CAR_SKINS.forEach(skin => {
+            const owned = stats.unlockedSkins.includes(skin.id);
+            const equipped = stats.equippedSkin === skin.id;
+            const card = document.createElement('div');
+            card.className = 'skin-card' + (equipped ? ' equipped' : '');
+            card.innerHTML = `
+                <div class="skin-preview" style="background:${skin.color}; border-bottom: 5px solid ${skin.wing};"></div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:6px;">${skin.name}</div>
+                <button class="play-btn" style="width:100%; background:${equipped ? '#10b981' : (owned ? '#3b82f6' : '#f59e0b')}" onclick="selectOrBuySkin('${skin.id}')">
+                    ${equipped ? 'Обрано ✓' : (owned ? 'Обрати' : `Купити ${skin.price} 🪙`)}
+                </button>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function selectOrBuySkin(id) {
+        const skin = CAR_SKINS.find(s => s.id === id);
+        if (stats.unlockedSkins.includes(id)) {
+            stats.equippedSkin = id;
+            haptic('light');
+        } else if (stats.coins >= skin.price) {
+            stats.coins -= skin.price;
+            stats.unlockedSkins.push(id);
+            stats.equippedSkin = id;
+            haptic('success');
+        } else {
+            haptic('error');
+            return;
+        }
+        saveStats();
+        renderGarage();
+    }
+
+    /* ==================== 2P 1: АЕРОХОКЕЙ ==================== */
+    const hkCanvas = document.getElementById('hockeyCanvas');
+    const hkCtx = hkCanvas.getContext('2d');
+    let hockeyAnim, hkP1Score, hkP2Score, p1Pad, p2Pad, puck;
+    const hkKeys = {};
+
+    function startHockey() {
+        hkP1Score = 0;
+        hkP2Score = 0;
+        document.getElementById('hkP1').innerText = 0;
+        document.getElementById('hkP2').innerText = 0;
+        p1Pad = { x: 160, y: 390, r: 26 };
+        p2Pad = { x: 160, y: 50, r: 26 };
+        resetPuck(1);
+        hockeyLoop();
+    }
+
+    function resetPuck(dirY) {
+        puck = { x: 160, y: 220, vx: (Math.random() > 0.5 ? 3 : -3), vy: 4 * dirY, r: 11 };
+    }
+
+    hkCanvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const rect = hkCanvas.getBoundingClientRect();
+        const scaleX = hkCanvas.width / rect.width;
+        const scaleY = hkCanvas.height / rect.height;
+        for (let t of e.touches) {
+            const x = Math.max(28, Math.min(292, (t.clientX - rect.left) * scaleX));
+            const y = (t.clientY - rect.top) * scaleY;
+            if (y >= 220) {
+                p1Pad.x = x;
+                p1Pad.y = Math.max(245, Math.min(410, y));
+            } else {
+                p2Pad.x = x;
+                p2Pad.y = Math.max(30, Math.min(195, y));
+            }
+        }
+    }, { passive: false });
+
+    function collidePaddle(pad) {
+        const dx = puck.x - pad.x;
+        const dy = puck.y - pad.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < puck.r + pad.r && dist > 0) {
+            const nx = dx / dist, ny = dy / dist;
+            const speed = Math.min(9.5, Math.hypot(puck.vx, puck.vy) * 1.05);
+            puck.vx = nx * speed;
+            puck.vy = ny * speed;
+            puck.x = pad.x + nx * (puck.r + pad.r + 1);
+            puck.y = pad.y + ny * (puck.r + pad.r + 1);
+            haptic('light');
+        }
+    }
+
+    function hockeyLoop() {
+        if (currentGame !== 'hockey') return;
+        // Керування з клавіатури (P1: стрілки, P2: WASD)
+        if (hkKeys['ArrowLeft']) p1Pad.x = Math.max(28, p1Pad.x - 6);
+        if (hkKeys['ArrowRight']) p1Pad.x = Math.min(292, p1Pad.x + 6);
+        if (hkKeys['ArrowUp']) p1Pad.y = Math.max(245, p1Pad.y - 5);
+        if (hkKeys['ArrowDown']) p1Pad.y = Math.min(410, p1Pad.y + 5);
+        if (hkKeys['a'] || hkKeys['A']) p2Pad.x = Math.max(28, p2Pad.x - 6);
+        if (hkKeys['d'] || hkKeys['D']) p2Pad.x = Math.min(292, p2Pad.x + 6);
+        if (hkKeys['w'] || hkKeys['W']) p2Pad.y = Math.max(30, p2Pad.y - 5);
+        if (hkKeys['s'] || hkKeys['S']) p2Pad.y = Math.min(195, p2Pad.y + 5);
+
+        puck.x += puck.vx;
+        puck.y += puck.vy;
+
+        if (puck.x - puck.r < 0) { puck.x = puck.r; puck.vx *= -1; }
+        if (puck.x + puck.r > 320) { puck.x = 320 - puck.r; puck.vx *= -1; }
+
+        collidePaddle(p1Pad);
+        collidePaddle(p2Pad);
+
+        // Ворота (ширина 100px по центру: від 110 до 210)
+        const inGoalX = puck.x > 105 && puck.x < 215;
+        if (puck.y - puck.r < 0) {
+            if (inGoalX) {
+                hkP1Score++;
+                document.getElementById('hkP1').innerText = hkP1Score;
+                haptic('success');
+                if (hkP1Score >= 5) { showGameOver('Переміг Гравець 1! 🏆', 'Рахунок 5 : ' + hkP2Score); return; }
+                resetPuck(-1);
+            } else { puck.y = puck.r; puck.vy *= -1; }
+        }
+        if (puck.y + puck.r > 440) {
+            if (inGoalX) {
+                hkP2Score++;
+                document.getElementById('hkP2').innerText = hkP2Score;
+                haptic('success');
+                if (hkP2Score >= 5) { showGameOver('Переміг Гравець 2! 🏆', 'Рахунок ' + hkP2Score + ' : ' + hkP1Score); return; }
+                resetPuck(1);
+            } else { puck.y = 440 - puck.r; puck.vy *= -1; }
+        }
+
+        hkCtx.clearRect(0, 0, 320, 440);
+        // Центральна лінія та ворота
+        hkCtx.strokeStyle = 'rgba(255,255,255,0.18)';
+        hkCtx.lineWidth = 3;
+        hkCtx.beginPath(); hkCtx.moveTo(0, 220); hkCtx.lineTo(320, 220); hkCtx.stroke();
+        hkCtx.strokeStyle = '#38bdf8';
+        hkCtx.strokeRect(105, 0, 110, 8);
+        hkCtx.strokeStyle = '#f43f5e';
+        hkCtx.strokeRect(105, 432, 110, 8);
+
+        // Бити та шайба
+        hkCtx.fillStyle = '#38bdf8';
+        hkCtx.beginPath(); hkCtx.arc(p2Pad.x, p2Pad.y, p2Pad.r, 0, Math.PI * 2); hkCtx.fill();
+
+        hkCtx.fillStyle = '#f43f5e';
+        hkCtx.beginPath(); hkCtx.arc(p1Pad.x, p1Pad.y, p1Pad.r, 0, Math.PI * 2); hkCtx.fill();
+
+        hkCtx.fillStyle = '#fbbf24';
+        hkCtx.beginPath(); hkCtx.arc(puck.x, puck.y, puck.r, 0, Math.PI * 2); hkCtx.fill();
+
+        hockeyAnim = requestAnimationFrame(hockeyLoop);
+    }
+
+    /* ==================== 2P 2: ДУЕЛЬ НА РЕАКЦІЮ ==================== */
+    let duelReady, duelTimeout, duelS1, duelS2, duelLocked;
+
+    function startDuel() {
+        duelS1 = 0; duelS2 = 0;
+        updateDuelHud();
+        prepareDuelRound();
+    }
+
+    function updateDuelHud() {
+        document.getElementById('duelScore').innerText = `Гравець 2: ${duelS2} — ${duelS1} :Гравець 1`;
+    }
+
+    function prepareDuelRound() {
+        clearTimeout(duelTimeout);
+        duelReady = false;
+        duelLocked = false;
+        document.getElementById('duelP1Zone').classList.remove('ready');
+        document.getElementById('duelP2Zone').classList.remove('ready');
+        document.getElementById('duelP1Msg').innerText = 'Чекай зелений сигнал...';
+        document.getElementById('duelP2Msg').innerText = 'Чекай зелений сигнал...';
+
+        const delay = 1200 + Math.random() * 2300;
+        duelTimeout = setTimeout(() => {
+            if (currentGame !== 'duel') return;
+            duelReady = true;
+            document.getElementById('duelP1Zone').classList.add('ready');
+            document.getElementById('duelP2Zone').classList.add('ready');
+            document.getElementById('duelP1Msg').innerText = 'ТИСНИ ЗАРАЗ! ⚡';
+            document.getElementById('duelP2Msg').innerText = 'ТИСНИ ЗАРАЗ! ⚡';
+        }, delay);
+    }
+
+    function tapDuel(player, e) {
+        e.preventDefault();
+        if (currentGame !== 'duel' || duelLocked) return;
+        duelLocked = true;
+        clearTimeout(duelTimeout);
+
+        if (!duelReady) {
+            // Фальстарт — очко супернику
+            haptic('error');
+            if (player === 1) { duelS2++; alertMsg('Фальстарт Гравця 1! +1 очко Гравцю 2'); }
+            else { duelS1++; alertMsg('Фальстарт Гравця 2! +1 очко Гравцю 1'); }
+        } else {
+            haptic('success');
+            if (player === 1) { duelS1++; alertMsg('Гравець 1 швидший! ⚡'); }
+            else { duelS2++; alertMsg('Гравець 2 швидший! ⚡'); }
+        }
+        updateDuelHud();
+        if (duelS1 >= 5) { showGameOver('Переміг Гравець 1! 🏆', `Рахунок ${duelS1} : ${duelS2}`); return; }
+        if (duelS2 >= 5) { showGameOver('Переміг Гравець 2! 🏆', `Рахунок ${duelS2} : ${duelS1}`); return; }
+        setTimeout(prepareDuelRound, 1000);
+    }
+
+    function alertMsg(txt) {
+        document.getElementById('duelP1Msg').innerText = txt;
+        document.getElementById('duelP2Msg').innerText = txt;
+    }
+
+    /* ==================== 2P 3: ХРЕСТИКИ-НУЛИКИ ==================== */
+    let tttBoard, tttTurn;
+
+    function startTtt() {
+        tttBoard = Array(9).fill(null);
+        tttTurn = 'X';
+        document.getElementById('tttStatus').innerText = 'Хід: ❌';
+        renderTtt();
+    }
+
+    function renderTtt() {
+        const el = document.getElementById('tttBoard');
+        el.innerHTML = '';
+        tttBoard.forEach((v, i) => {
+            const btn = document.createElement('div');
+            btn.className = 'ttt-cell';
+            btn.innerText = v === 'X' ? '❌' : (v === 'O' ? '⭕' : '');
+            btn.onclick = () => playTtt(i);
+            el.appendChild(btn);
+        });
+    }
+
+    function checkTttWin() {
+        const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        for (let [a,b,c] of lines) {
+            if (tttBoard[a] && tttBoard[a] === tttBoard[b] && tttBoard[a] === tttBoard[c]) return tttBoard[a];
+        }
+        return tttBoard.includes(null) ? null : 'DRAW';
+    }
+
+    function playTtt(i) {
+        if (tttBoard[i] || currentGame !== 'ttt') return;
+        tttBoard[i] = tttTurn;
+        haptic('light');
+        renderTtt();
+        const res = checkTttWin();
+        if (res === 'X' || res === 'O') {
+            haptic('success');
+            showGameOver('Перемога! 🏆', `Виграв гравець ${res === 'X' ? '❌' : '⭕'}`);
+            return;
+        }
+        if (res === 'DRAW') {
+            showGameOver('Нічия! 🤝', 'Усі клітинки заповнено.');
+            return;
+        }
+        tttTurn = tttTurn === 'X' ? 'O' : 'X';
+        document.getElementById('tttStatus').innerText = `Хід: ${tttTurn === 'X' ? '❌' : '⭕'}`;
+    }
+
+    /* ==================== 1. ГОНКИ ==================== */
     const canvas = document.getElementById('raceCanvas');
     const ctx = canvas.getContext('2d');
     let raceAnim, playerLane, obstacles, raceCoins, raceDistance, raceSpeed, roadOffset;
     const lanes = [55, 160, 265];
 
     function startRace() {
-        playerLane = 1;
-        obstacles = [];
-        raceCoins = [];
-        raceDistance = 0;
-        raceSpeed = 5;
-        roadOffset = 0;
+        playerLane = 1; obstacles = []; raceCoins = []; raceDistance = 0; raceSpeed = 5; roadOffset = 0;
         raceLoop();
     }
 
     function moveCar(dir) {
         if (currentGame !== 'race') return;
         const nextLane = playerLane + dir;
-        if (nextLane >= 0 && nextLane <= 2) {
-            playerLane = nextLane;
-            haptic('light');
-        }
+        if (nextLane >= 0 && nextLane <= 2) { playerLane = nextLane; haptic('light'); }
     }
 
-    document.addEventListener('keydown', (e) => {
-        if (currentGame === 'race') {
-            if (e.key === 'ArrowLeft' || e.key === 'a') moveCar(-1);
-            if (e.key === 'ArrowRight' || e.key === 'd') moveCar(1);
-        } else if (currentGame === '2048') {
-            if (e.key === 'ArrowLeft') slide2048('left');
-            if (e.key === 'ArrowRight') slide2048('right');
-            if (e.key === 'ArrowUp') slide2048('up');
-            if (e.key === 'ArrowDown') slide2048('down');
-        }
-    });
-
-    function drawCar(x, y, color, isPlayer = false) {
+    function drawCar(x, y, color, wingColor = null) {
         ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.roundRect(x - 20, y - 35, 40, 70, 8);
-        ctx.fill();
-
-        // Скло / кабіна
-        ctx.fillStyle = '#09090b';
-        ctx.fillRect(x - 14, y - 15, 28, 22);
-
-        // Антикрило для боліда гравця
-        if (isPlayer) {
-            ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.roundRect(x - 20, y - 35, 40, 70, 8); ctx.fill();
+        ctx.fillStyle = '#09090b'; ctx.fillRect(x - 14, y - 15, 28, 22);
+        if (wingColor) {
+            ctx.fillStyle = wingColor;
             ctx.fillRect(x - 22, y + 28, 44, 6);
             ctx.fillRect(x - 18, y - 36, 36, 5);
         }
@@ -487,81 +1092,458 @@
 
     function raceLoop() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Дорожня розмітка
         roadOffset = (roadOffset + raceSpeed) % 40;
-        ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-        ctx.lineWidth = 4;
-        ctx.setLineDash([20, 20]);
-        ctx.lineDashOffset = -roadOffset;
-
-        [107, 213].forEach(lineX => {
-            ctx.beginPath();
-            ctx.moveTo(lineX, 0);
-            ctx.lineTo(lineX, canvas.height);
-            ctx.stroke();
-        });
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 4; ctx.setLineDash([20, 20]); ctx.lineDashOffset = -roadOffset;
+        [107, 213].forEach(lineX => { ctx.beginPath(); ctx.moveTo(lineX, 0); ctx.lineTo(lineX, canvas.height); ctx.stroke(); });
         ctx.setLineDash([]);
 
-        // Генерація суперників та монет
         if (Math.random() < 0.035) {
             const lane = Math.floor(Math.random() * 3);
-            const tooClose = obstacles.some(o => o.y < 140);
-            if (!tooClose) {
+            if (!obstacles.some(o => o.y < 140)) {
                 obstacles.push({ lane, y: -50, color: ['#ef4444', '#f97316', '#a855f7'][Math.floor(Math.random()*3)] });
             }
         }
-        if (Math.random() < 0.025) {
-            const lane = Math.floor(Math.random() * 3);
-            raceCoins.push({ lane, y: -30 });
-        }
+        if (Math.random() < 0.025) raceCoins.push({ lane: Math.floor(Math.random() * 3), y: -30 });
 
-        // Малюємо монети
         for (let i = raceCoins.length - 1; i >= 0; i--) {
-            let c = raceCoins[i];
-            c.y += raceSpeed;
-            ctx.fillStyle = '#fbbf24';
-            ctx.beginPath();
-            ctx.arc(lanes[c.lane], c.y, 12, 0, Math.PI * 2);
-            ctx.fill();
-
-            if (c.lane === playerLane && Math.abs(c.y - 380) < 42) {
-                stats.coins += 1;
-                haptic('light');
-                raceCoins.splice(i, 1);
-                continue;
-            }
+            let c = raceCoins[i]; c.y += raceSpeed;
+            ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(lanes[c.lane], c.y, 12, 0, Math.PI * 2); ctx.fill();
+            if (c.lane === playerLane && Math.abs(c.y - 365) < 42) { stats.coins += 1; haptic('light'); raceCoins.splice(i, 1); continue; }
             if (c.y > canvas.height + 30) raceCoins.splice(i, 1);
         }
 
-        // Малюємо суперників
         for (let i = obstacles.length - 1; i >= 0; i--) {
-            let o = obstacles[i];
-            o.y += raceSpeed * 0.85;
+            let o = obstacles[i]; o.y += raceSpeed * 0.85;
             drawCar(lanes[o.lane], o.y, o.color);
-
-            if (o.lane === playerLane && Math.abs(o.y - 380) < 62) {
+            if (o.lane === playerLane && Math.abs(o.y - 365) < 62) {
                 haptic('error');
                 const finalDist = Math.floor(raceDistance);
                 if (finalDist > stats.bestRace) stats.bestRace = finalDist;
                 saveStats();
-                showGameOver('Аварія! 💥', `Ти проїхав ${finalDist} м та зібрав монети.`);
+                showGameOver('Аварія! 💥', `Дистанція: ${finalDist} м`);
                 return;
             }
             if (o.y > canvas.height + 50) obstacles.splice(i, 1);
         }
 
-        // Гравець
-        drawCar(lanes[playerLane], 380, '#0ea5e9', true);
-
-        raceDistance += raceSpeed * 0.15;
-        raceSpeed += 0.002;
+        const skin = CAR_SKINS.find(s => s.id === stats.equippedSkin) || CAR_SKINS[0];
+        drawCar(lanes[playerLane], 365, skin.color, skin.wing);
+        raceDistance += raceSpeed * 0.15; raceSpeed += 0.002;
         document.getElementById('raceScore').innerText = Math.floor(raceDistance);
-
         raceAnim = requestAnimationFrame(raceLoop);
     }
 
-    /* ==================== 2. 2048 ==================== */
+    /* ==================== 2. МОРСЬКИЙ БІЙ (1P / 2P) ==================== */
+    let bsMode = 'bot'; // 'bot' | '2p'
+    let bsGrid1, bsGrid2, bsActivePlayer, bsTargetQueue, bsPassScreen;
+    const BS_SIZE = 8;
+    const BS_SHIPS = [3, 3, 2, 2, 1, 1];
+
+    function toggleBsMode() {
+        bsMode = bsMode === 'bot' ? '2p' : 'bot';
+        document.getElementById('bsModeBtn').innerText = bsMode === 'bot' ? 'Режим: Бот' : 'Режим: 2 гравці';
+        startBattleship();
+    }
+
+    function createEmptyBsGrid() { return Array.from({ length: BS_SIZE }, () => Array(BS_SIZE).fill(0)); }
+
+    function placeShipsRandomly(grid) {
+        for (let len of BS_SHIPS) {
+            let placed = false;
+            while (!placed) {
+                const horiz = Math.random() < 0.5;
+                const r = Math.floor(Math.random() * BS_SIZE);
+                const c = Math.floor(Math.random() * BS_SIZE);
+                if (canPlaceShip(grid, r, c, len, horiz)) {
+                    for (let i = 0; i < len; i++) grid[r + (horiz ? 0 : i)][c + (horiz ? i : 0)] = 1;
+                    placed = true;
+                }
+            }
+        }
+    }
+
+    function canPlaceShip(grid, r, c, len, horiz) {
+        if (horiz && c + len > BS_SIZE) return false;
+        if (!horiz && r + len > BS_SIZE) return false;
+        for (let i = -1; i <= len; i++) {
+            for (let j = -1; j <= 1; j++) {
+                const nr = r + (horiz ? j : i), nc = c + (horiz ? i : j);
+                if (nr >= 0 && nr < BS_SIZE && nc >= 0 && nc < BS_SIZE && grid[nr][nc] !== 0) return false;
+            }
+        }
+        return true;
+    }
+
+    function startBattleship() {
+        bsGrid1 = createEmptyBsGrid();
+        bsGrid2 = createEmptyBsGrid();
+        placeShipsRandomly(bsGrid1);
+        placeShipsRandomly(bsGrid2);
+        bsActivePlayer = 1;
+        bsTargetQueue = [];
+        bsPassScreen = false;
+        updateBsHud();
+        renderBattleship();
+    }
+
+    function updateBsHud() {
+        if (bsMode === 'bot') {
+            document.getElementById('bsTopLabel').innerText = 'Флот противника';
+            document.getElementById('bsBotLabel').innerText = 'Твій флот';
+            document.getElementById('bsStatus').innerText = bsActivePlayer === 1 ? 'Твій постріл! 🎯' : 'Хід суперника...';
+        } else {
+            document.getElementById('bsTopLabel').innerText = bsActivePlayer === 1 ? 'Поле Гравця 2 (стріляй тут)' : 'Поле Гравця 1 (стріляй тут)';
+            document.getElementById('bsBotLabel').innerText = bsActivePlayer === 1 ? 'Твоє поле (Гравець 1)' : 'Твоє поле (Гравець 2)';
+            document.getElementById('bsStatus').innerText = bsPassScreen
+                ? `Передай екран Гравцю ${bsActivePlayer} і натисни на верхнє поле`
+                : `Хід Гравця ${bsActivePlayer} 🎯`;
+        }
+    }
+
+    function renderBattleship() {
+        const topEl = document.getElementById('enemyBoard');
+        const botEl = document.getElementById('playerBoard');
+        topEl.innerHTML = ''; botEl.innerHTML = '';
+
+        const targetGrid = bsActivePlayer === 1 ? bsGrid2 : bsGrid1;
+        const ownGrid = bsActivePlayer === 1 ? bsGrid1 : bsGrid2;
+
+        for (let r = 0; r < BS_SIZE; r++) {
+            for (let c = 0; c < BS_SIZE; c++) {
+                const tCell = document.createElement('div');
+                tCell.className = 'bs-cell';
+                const tv = targetGrid[r][c];
+                if (!bsPassScreen) {
+                    if (tv === 2) { tCell.classList.add('miss'); tCell.innerText = '•'; }
+                    if (tv === 3) { tCell.classList.add('hit'); tCell.innerText = '✕'; }
+                }
+                tCell.onclick = () => shootBs(r, c);
+                topEl.appendChild(tCell);
+
+                const oCell = document.createElement('div');
+                oCell.className = 'bs-cell';
+                const ov = ownGrid[r][c];
+                if (!bsPassScreen) {
+                    if (ov === 1) oCell.classList.add('ship');
+                    if (ov === 2) { oCell.classList.add('miss'); oCell.innerText = '•'; }
+                    if (ov === 3) { oCell.classList.add('hit'); oCell.innerText = '✕'; }
+                }
+                botEl.appendChild(oCell);
+            }
+        }
+    }
+
+    function countShipsLeft(grid) { return grid.flat().filter(v => v === 1).length; }
+
+    function shootBs(r, c) {
+        if (currentGame !== 'battleship') return;
+        if (bsPassScreen) { bsPassScreen = false; updateBsHud(); renderBattleship(); return; }
+        if (bsMode === 'bot' && bsActivePlayer !== 1) return;
+
+        const targetGrid = bsActivePlayer === 1 ? bsGrid2 : bsGrid1;
+        const val = targetGrid[r][c];
+        if (val === 2 || val === 3) return;
+
+        if (val === 1) {
+            targetGrid[r][c] = 3;
+            haptic('medium');
+            renderBattleship();
+            if (countShipsLeft(targetGrid) === 0) {
+                haptic('success');
+                if (bsMode === 'bot') {
+                    stats.winsBattleship += 1; stats.coins += 25; saveStats();
+                    showGameOver('Перемога! 🏆', 'Ти потопив весь флот! +25 🪙');
+                } else {
+                    showGameOver('Перемога! 🏆', `Переміг Гравець ${bsActivePlayer}!`);
+                }
+                return;
+            }
+            document.getElementById('bsStatus').innerText = 'Влучив! Стріляй ще 🔥';
+        } else {
+            targetGrid[r][c] = 2;
+            haptic('light');
+            if (bsMode === 'bot') {
+                bsActivePlayer = 2;
+                updateBsHud();
+                renderBattleship();
+                setTimeout(botShootBs, 450);
+            } else {
+                bsActivePlayer = bsActivePlayer === 1 ? 2 : 1;
+                bsPassScreen = true;
+                updateBsHud();
+                renderBattleship();
+            }
+        }
+    }
+
+    function botShootBs() {
+        if (currentGame !== 'battleship') return;
+        let r, c;
+        while (bsTargetQueue.length > 0) {
+            const next = bsTargetQueue.shift();
+            if (bsGrid1[next.r][next.c] === 0 || bsGrid1[next.r][next.c] === 1) { r = next.r; c = next.c; break; }
+        }
+        if (r === undefined) {
+            do { r = Math.floor(Math.random() * BS_SIZE); c = Math.floor(Math.random() * BS_SIZE); }
+            while (bsGrid1[r][c] === 2 || bsGrid1[r][c] === 3);
+        }
+
+        if (bsGrid1[r][c] === 1) {
+            bsGrid1[r][c] = 3;
+            haptic('error');
+            [[0,1],[0,-1],[1,0],[-1,0]].forEach(([dr, dc]) => {
+                const nr = r + dr, nc = c + dc;
+                if (nr >= 0 && nr < BS_SIZE && nc >= 0 && nc < BS_SIZE) bsTargetQueue.push({ r: nr, c: nc });
+            });
+            renderBattleship();
+            if (countShipsLeft(bsGrid1) === 0) showGameOver('Поразка 💀', 'Суперник потопив твої кораблі.');
+            else setTimeout(botShootBs, 500);
+        } else {
+            bsGrid1[r][c] = 2;
+            bsActivePlayer = 1;
+            updateBsHud();
+            renderBattleship();
+        }
+    }
+
+    /* ==================== 3. ШАХИ (1P / 2P) ==================== */
+    let chessMode = 'ai'; // 'ai' | '2p'
+    let chessBoard, selectedSq, validMoves, chessTurn;
+    const PIECE_UNICODE = {
+        'wK': '♔', 'wQ': '♕', 'wR': '♖', 'wB': '♗', 'wN': '♘', 'wP': '♙',
+        'bK': '♚', 'bQ': '♛', 'bR': '♜', 'bB': '♝', 'bN': '♞', 'bP': '♟'
+    };
+    const PIECE_VAL = { P: 10, N: 30, B: 30, R: 50, Q: 90, K: 900 };
+
+    function toggleChessMode() {
+        chessMode = chessMode === 'ai' ? '2p' : 'ai';
+        document.getElementById('chessModeBtn').innerText = chessMode === 'ai' ? 'Режим: ШІ' : 'Режим: 2 гравці';
+        startChess();
+    }
+
+    function startChess() {
+        chessBoard = [
+            ['bR','bN','bB','bQ','bK','bB','bN','bR'],
+            ['bP','bP','bP','bP','bP','bP','bP','bP'],
+            [null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null],
+            [null,null,null,null,null,null,null,null],
+            ['wP','wP','wP','wP','wP','wP','wP','wP'],
+            ['wR','wN','wB','wQ','wK','wB','wN','wR']
+        ];
+        selectedSq = null; validMoves = []; chessTurn = 'w';
+        document.getElementById('chessStatus').innerText = 'Хід білих ♔';
+        renderChess();
+    }
+
+    function getPseudoMoves(board, r, c) {
+        const piece = board[r][c];
+        if (!piece) return [];
+        const color = piece[0], type = piece[1], moves = [];
+        const addIfValid = (nr, nc) => {
+            if (nr < 0 || nr > 7 || nc < 0 || nc > 7) return false;
+            const target = board[nr][nc];
+            if (!target) { moves.push([nr, nc]); return true; }
+            if (target[0] !== color) { moves.push([nr, nc]); return false; }
+            return false;
+        };
+        if (type === 'P') {
+            const dir = color === 'w' ? -1 : 1, startRow = color === 'w' ? 6 : 1;
+            if (r + dir >= 0 && r + dir <= 7 && !board[r + dir][c]) {
+                moves.push([r + dir, c]);
+                if (r === startRow && !board[r + 2 * dir][c]) moves.push([r + 2 * dir, c]);
+            }
+            [-1, 1].forEach(dc => {
+                const nr = r + dir, nc = c + dc;
+                if (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7 && board[nr][nc] && board[nr][nc][0] !== color) moves.push([nr, nc]);
+            });
+        } else if (type === 'N') {
+            [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => addIfValid(r + dr, c + dc));
+        } else if (type === 'K') {
+            [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([dr, dc]) => addIfValid(r + dr, c + dc));
+        } else {
+            const dirs = [];
+            if (type === 'R' || type === 'Q') dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+            if (type === 'B' || type === 'Q') dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+            dirs.forEach(([dr, dc]) => {
+                let nr = r + dr, nc = c + dc;
+                while (addIfValid(nr, nc)) { nr += dr; nc += dc; }
+            });
+        }
+        return moves;
+    }
+
+    function isKingInCheck(board, color) {
+        let kr = -1, kc = -1;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (board[r][c] === color + 'K') { kr = r; kc = c; }
+        const opp = color === 'w' ? 'b' : 'w';
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+            if (board[r][c] && board[r][c][0] === opp && getPseudoMoves(board, r, c).some(([mr, mc]) => mr === kr && mc === kc)) return true;
+        }
+        return false;
+    }
+
+    function getLegalMoves(board, r, c) {
+        const piece = board[r][c];
+        if (!piece) return [];
+        return getPseudoMoves(board, r, c).filter(([nr, nc]) => {
+            const copy = board.map(row => [...row]);
+            copy[nr][nc] = copy[r][c]; copy[r][c] = null;
+            return !isKingInCheck(copy, piece[0]);
+        });
+    }
+
+    function getAllLegalMoves(board, color) {
+        const all = [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+            if (board[r][c] && board[r][c][0] === color) getLegalMoves(board, r, c).forEach(([nr, nc]) => all.push({ from: [r, c], to: [nr, nc] }));
+        }
+        return all;
+    }
+
+    function renderChess() {
+        const boardEl = document.getElementById('chessBoard');
+        boardEl.innerHTML = '';
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+            const sq = document.createElement('div');
+            sq.className = 'chess-sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+            if (selectedSq && selectedSq[0] === r && selectedSq[1] === c) sq.classList.add('selected');
+            if (validMoves.some(([vr, vc]) => vr === r && vc === c)) sq.classList.add('valid');
+            const p = chessBoard[r][c];
+            if (p) {
+                const span = document.createElement('span');
+                span.className = p[0] === 'w' ? 'piece-white' : 'piece-black';
+                span.innerText = PIECE_UNICODE[p];
+                sq.appendChild(span);
+            }
+            sq.onclick = () => handleChessClick(r, c);
+            boardEl.appendChild(sq);
+        }
+    }
+
+    function handleChessClick(r, c) {
+        if (currentGame !== 'chess') return;
+        if (chessMode === 'ai' && chessTurn !== 'w') return;
+
+        if (selectedSq && validMoves.some(([vr, vc]) => vr === r && vc === c)) {
+            makeChessMove(selectedSq, [r, c]);
+            selectedSq = null; validMoves = [];
+            renderChess();
+
+            const nextColor = chessTurn === 'w' ? 'b' : 'w';
+            const nextMoves = getAllLegalMoves(chessBoard, nextColor);
+            if (nextMoves.length === 0) {
+                if (isKingInCheck(chessBoard, nextColor)) {
+                    haptic('success');
+                    if (chessMode === 'ai' && nextColor === 'b') { stats.winsChess += 1; stats.coins += 40; saveStats(); }
+                    showGameOver('Шах і мат! 👑', `Перемогли ${chessTurn === 'w' ? 'білі' : 'чорні'}!`);
+                } else showGameOver('Пат! 🤝', 'Нічия.');
+                return;
+            }
+
+            chessTurn = nextColor;
+            if (chessMode === 'ai' && chessTurn === 'b') {
+                document.getElementById('chessStatus').innerText = 'Думає ШІ... ♚';
+                setTimeout(aiChessMove, 350);
+            } else {
+                document.getElementById('chessStatus').innerText = isKingInCheck(chessBoard, chessTurn)
+                    ? `Шах ${chessTurn === 'w' ? 'білим' : 'чорним'}! ⚠️`
+                    : `Хід ${chessTurn === 'w' ? 'білих ♔' : 'чорних ♚'}`;
+            }
+            return;
+        }
+
+        const p = chessBoard[r][c];
+        if (p && p[0] === chessTurn) {
+            selectedSq = [r, c];
+            validMoves = getLegalMoves(chessBoard, r, c);
+            haptic('light');
+        } else { selectedSq = null; validMoves = []; }
+        renderChess();
+    }
+
+    function makeChessMove([fr, fc], [tr, tc]) {
+        const piece = chessBoard[fr][fc];
+        chessBoard[tr][tc] = piece; chessBoard[fr][fc] = null;
+        if (piece === 'wP' && tr === 0) chessBoard[tr][tc] = 'wQ';
+        if (piece === 'bP' && tr === 7) chessBoard[tr][tc] = 'bQ';
+        haptic('light');
+    }
+
+    function aiChessMove() {
+        if (currentGame !== 'chess') return;
+        const moves = getAllLegalMoves(chessBoard, 'b');
+        if (moves.length === 0) return;
+        let bestScore = -9999, bestMoves = [];
+        moves.forEach(m => {
+            let score = Math.random() * 3;
+            const target = chessBoard[m.to[0]][m.to[1]];
+            if (target) score += PIECE_VAL[target[1]] * 10;
+            if (m.to[0] >= 3 && m.to[0] <= 4 && m.to[1] >= 3 && m.to[1] <= 4) score += 2;
+            if (score > bestScore) { bestScore = score; bestMoves = [m]; }
+            else if (Math.abs(score - bestScore) < 0.5) bestMoves.push(m);
+        });
+        const chosen = bestMoves[Math.floor(Math.random() * bestMoves.length)];
+        makeChessMove(chosen.from, chosen.to);
+        chessTurn = 'w';
+        renderChess();
+        const whiteMoves = getAllLegalMoves(chessBoard, 'w');
+        if (whiteMoves.length === 0) {
+            if (isKingInCheck(chessBoard, 'w')) { haptic('error'); showGameOver('Мат! ♚', 'ШІ поставив тобі мат.'); }
+            else showGameOver('Пат! 🤝', 'Нічия.');
+        } else {
+            document.getElementById('chessStatus').innerText = isKingInCheck(chessBoard, 'w') ? 'Шах! Захисти короля ⚠️' : 'Хід білих ♔';
+        }
+    }
+
+    /* ==================== 4. NEON SNAKE ==================== */
+    const sCanvas = document.getElementById('snakeCanvas');
+    const sCtx = sCanvas.getContext('2d');
+    let snake, snakeDir, nextSnakeDir, snakeFood, snakeScore, snakeTimer;
+    const GRID_S = 16;
+
+    function startSnake() {
+        snake = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
+        snakeDir = { x: 1, y: 0 }; nextSnakeDir = { x: 1, y: 0 }; snakeScore = 0;
+        document.getElementById('snakeScore').innerText = 0;
+        spawnSnakeFood();
+        clearInterval(snakeTimer);
+        snakeTimer = setInterval(snakeTick, 130);
+    }
+
+    function setSnakeDir(dx, dy) {
+        if (dx !== -snakeDir.x && dy !== -snakeDir.y) { nextSnakeDir = { x: dx, y: dy }; haptic('light'); }
+    }
+
+    function spawnSnakeFood() {
+        do { snakeFood = { x: Math.floor(Math.random() * GRID_S), y: Math.floor(Math.random() * GRID_S) }; }
+        while (snake.some(s => s.x === snakeFood.x && s.y === snakeFood.y));
+    }
+
+    function snakeTick() {
+        snakeDir = nextSnakeDir;
+        const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
+        if (head.x < 0 || head.x >= GRID_S || head.y < 0 || head.y >= GRID_S || snake.some(s => s.x === head.x && s.y === head.y)) {
+            haptic('error');
+            if (snakeScore > stats.bestSnake) stats.bestSnake = snakeScore;
+            stats.coins += Math.floor(snakeScore / 2); saveStats();
+            showGameOver('Гра закінчена! 🐍', `Рахунок: ${snakeScore} (+${Math.floor(snakeScore/2)} 🪙)`);
+            return;
+        }
+        snake.unshift(head);
+        if (head.x === snakeFood.x && head.y === snakeFood.y) { snakeScore++; haptic('medium'); document.getElementById('snakeScore').innerText = snakeScore; spawnSnakeFood(); }
+        else snake.pop();
+
+        sCtx.clearRect(0, 0, 320, 320);
+        sCtx.fillStyle = '#f43f5e'; sCtx.beginPath(); sCtx.arc(snakeFood.x * 20 + 10, snakeFood.y * 20 + 10, 8, 0, Math.PI * 2); sCtx.fill();
+        snake.forEach((seg, i) => {
+            sCtx.fillStyle = i === 0 ? '#34d399' : '#10b981';
+            sCtx.beginPath(); sCtx.roundRect(seg.x * 20 + 1, seg.y * 20 + 1, 18, 18, 5); sCtx.fill();
+        });
+    }
+
+    /* ==================== 5. 2048 ==================== */
     let grid2048, score2048;
     const tileColors = {
         0: '#3f3f46', 2: '#52525b', 4: '#71717a', 8: '#f59e0b',
@@ -569,30 +1551,18 @@
         256: '#7c3aed', 512: '#2563eb', 1024: '#0284c7', 2048: '#10b981'
     };
 
-    function start2048() {
-        grid2048 = Array(16).fill(0);
-        score2048 = 0;
-        addTile2048();
-        addTile2048();
-        render2048();
-    }
+    function start2048() { grid2048 = Array(16).fill(0); score2048 = 0; addTile2048(); addTile2048(); render2048(); }
 
     function addTile2048() {
         let empty = grid2048.map((v, i) => v === 0 ? i : -1).filter(i => i !== -1);
-        if (empty.length) {
-            let idx = empty[Math.floor(Math.random() * empty.length)];
-            grid2048[idx] = Math.random() < 0.9 ? 2 : 4;
-        }
+        if (empty.length) grid2048[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
     }
 
     function render2048() {
-        const board = document.getElementById('board2048');
-        board.innerHTML = '';
+        const board = document.getElementById('board2048'); board.innerHTML = '';
         grid2048.forEach(val => {
             const div = document.createElement('div');
-            div.className = 'tile';
-            div.style.background = tileColors[val] || '#10b981';
-            div.innerText = val > 0 ? val : '';
+            div.className = 'tile'; div.style.background = tileColors[val] || '#10b981'; div.innerText = val > 0 ? val : '';
             board.appendChild(div);
         });
         document.getElementById('score2048').innerText = score2048;
@@ -600,13 +1570,7 @@
 
     function combineRow(row) {
         let arr = row.filter(v => v);
-        for (let i = 0; i < arr.length - 1; i++) {
-            if (arr[i] === arr[i + 1]) {
-                arr[i] *= 2;
-                score2048 += arr[i];
-                arr[i + 1] = 0;
-            }
-        }
+        for (let i = 0; i < arr.length - 1; i++) if (arr[i] === arr[i + 1]) { arr[i] *= 2; score2048 += arr[i]; arr[i + 1] = 0; }
         arr = arr.filter(v => v);
         while (arr.length < 4) arr.push(0);
         return arr;
@@ -616,61 +1580,36 @@
         let old = [...grid2048];
         for (let i = 0; i < 4; i++) {
             let line = [];
-            for (let j = 0; j < 4; j++) {
-                let idx = (dir === 'left' || dir === 'right') ? i * 4 + j : j * 4 + i;
-                line.push(grid2048[idx]);
-            }
+            for (let j = 0; j < 4; j++) line.push(grid2048[(dir === 'left' || dir === 'right') ? i * 4 + j : j * 4 + i]);
             if (dir === 'right' || dir === 'down') line.reverse();
             line = combineRow(line);
             if (dir === 'right' || dir === 'down') line.reverse();
-
-            for (let j = 0; j < 4; j++) {
-                let idx = (dir === 'left' || dir === 'right') ? i * 4 + j : j * 4 + i;
-                grid2048[idx] = line[j];
-            }
+            for (let j = 0; j < 4; j++) grid2048[(dir === 'left' || dir === 'right') ? i * 4 + j : j * 4 + i] = line[j];
         }
         if (JSON.stringify(old) !== JSON.stringify(grid2048)) {
-            haptic('light');
-            addTile2048();
-            render2048();
-            if (score2048 > stats.best2048) {
-                stats.best2048 = score2048;
-                saveStats();
-            }
-            if (!grid2048.includes(0)) {
-                stats.coins += Math.floor(score2048 / 100);
-                saveStats();
-                showGameOver('Ходів більше немає!', `Твій рахунок: ${score2048}`);
-            }
+            haptic('light'); addTile2048(); render2048();
+            if (score2048 > stats.best2048) { stats.best2048 = score2048; saveStats(); }
+            if (!grid2048.includes(0)) { stats.coins += Math.floor(score2048 / 100); saveStats(); showGameOver('Ходів немає!', `Рахунок: ${score2048}`); }
         }
     }
 
-    // Свайпи для 2048
     let touchStartX = 0, touchStartY = 0;
-    const boardEl = document.getElementById('board2048');
-    boardEl.addEventListener('touchstart', e => {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-    });
-    boardEl.addEventListener('touchend', e => {
-        let dx = e.changedTouches[0].clientX - touchStartX;
-        let dy = e.changedTouches[0].clientY - touchStartY;
+    document.getElementById('board2048').addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; });
+    document.getElementById('board2048').addEventListener('touchend', e => {
+        let dx = e.changedTouches[0].clientX - touchStartX, dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 30 || Math.abs(dy) > 30) {
             if (Math.abs(dx) > Math.abs(dy)) slide2048(dx > 0 ? 'right' : 'left');
             else slide2048(dy > 0 ? 'down' : 'up');
         }
     });
 
-    /* ==================== 3. CYBER REFLEX (КЛІКЕР) ==================== */
+    /* ==================== 6. КЛІКЕР ==================== */
     let clickerScore, clickerTimeLeft, clickerTimer;
 
     function startClicker() {
-        clickerScore = 0;
-        clickerTimeLeft = 15;
-        document.getElementById('clickerScore').innerText = 0;
-        document.getElementById('clickerTime').innerText = 15;
+        clickerScore = 0; clickerTimeLeft = 15;
+        document.getElementById('clickerScore').innerText = 0; document.getElementById('clickerTime').innerText = 15;
         moveOrb();
-
         clickerTimer = setInterval(() => {
             clickerTimeLeft--;
             document.getElementById('clickerTime').innerText = clickerTimeLeft;
@@ -679,27 +1618,44 @@
                 stats.coins += Math.floor(clickerScore / 2);
                 if (clickerScore > stats.bestClicker) stats.bestClicker = clickerScore;
                 saveStats();
-                showGameOver('Час вийшов! ⏱', `Влучань: ${clickerScore}. Нагорода: +${Math.floor(clickerScore/2)} 🪙`);
+                showGameOver('Час вийшов! ⏱', `Влучань: ${clickerScore} (+${Math.floor(clickerScore/2)} 🪙)`);
             }
         }, 1000);
     }
 
     function moveOrb() {
         const orb = document.getElementById('targetOrb');
-        const x = 15 + Math.random() * 70;
-        const y = 15 + Math.random() * 70;
-        orb.style.left = x + '%';
-        orb.style.top = y + '%';
+        orb.style.left = (15 + Math.random() * 70) + '%';
+        orb.style.top = (15 + Math.random() * 70) + '%';
     }
 
     function hitTarget(e) {
         e.preventDefault();
         if (clickerTimeLeft <= 0) return;
-        clickerScore++;
-        haptic('medium');
+        clickerScore++; haptic('medium');
         document.getElementById('clickerScore').innerText = clickerScore;
         moveOrb();
     }
+
+    // Клавіатура
+    document.addEventListener('keydown', (e) => {
+        hkKeys[e.key] = true;
+        if (currentGame === 'race') {
+            if (e.key === 'ArrowLeft' || e.key === 'a') moveCar(-1);
+            if (e.key === 'ArrowRight' || e.key === 'd') moveCar(1);
+        } else if (currentGame === 'snake') {
+            if (e.key === 'ArrowUp' || e.key === 'w') setSnakeDir(0, -1);
+            if (e.key === 'ArrowDown' || e.key === 's') setSnakeDir(0, 1);
+            if (e.key === 'ArrowLeft' || e.key === 'a') setSnakeDir(-1, 0);
+            if (e.key === 'ArrowRight' || e.key === 'd') setSnakeDir(1, 0);
+        } else if (currentGame === '2048') {
+            if (e.key === 'ArrowLeft') slide2048('left');
+            if (e.key === 'ArrowRight') slide2048('right');
+            if (e.key === 'ArrowUp') slide2048('up');
+            if (e.key === 'ArrowDown') slide2048('down');
+        }
+    });
+    document.addEventListener('keyup', (e) => { hkKeys[e.key] = false; });
 </script>
 </body>
 </html>
